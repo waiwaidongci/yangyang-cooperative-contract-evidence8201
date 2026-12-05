@@ -1,6 +1,7 @@
 """Bind operations for the CLI and HTTP entry points."""
 
-from . import clause_editions, buyer_access, term_comparison, comparison_notes, review_outbox
+from . import (clause_editions, buyer_access, term_comparison, comparison_notes,
+               review_outbox, handover_alerts)
 
 
 def configure(db):
@@ -8,6 +9,7 @@ def configure(db):
     buyer_access.configure(db)
     comparison_notes.configure(db)
     review_outbox.configure(db)
+    handover_alerts.configure(db)
 
 
 ACTIONS = {
@@ -33,6 +35,12 @@ ACTIONS = {
     "cancel-delivery": review_outbox.cancel,
     "delivery-history": review_outbox.history,
     "reconcile-deliveries": review_outbox.reconcile,
+    "subscribe-handover": handover_alerts.subscribe,
+    "refresh-handover": handover_alerts.refresh,
+    "record-handover-revision": handover_alerts.record_revision,
+    "acknowledge-handover": handover_alerts.acknowledge,
+    "read-handover": handover_alerts.read,
+    "handover-history": handover_alerts.history,
 }
 
 # Permission checks and publication invalidation always use live state.
