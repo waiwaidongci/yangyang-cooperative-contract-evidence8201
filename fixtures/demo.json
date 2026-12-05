@@ -1,0 +1,396 @@
+[
+  {
+    "action": "grant-desk",
+    "data": {
+      "desk": "operator",
+      "revision": 1,
+      "allow": [
+        "field",
+        "commercial"
+      ],
+      "deny": [
+        "commercial"
+      ]
+    },
+    "expect": {
+      "desk": "operator",
+      "revision": 1
+    }
+  },
+  {
+    "action": "desk-access",
+    "data": {
+      "desk": "operator",
+      "at": 600000
+    },
+    "expect": {
+      "audiences": [
+        "field"
+      ]
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "record-1",
+      "version": 1,
+      "caption": "Lark vendor notice schedule",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "supplier": "lark",
+        "kind": "termination",
+        "unit": "days",
+        "amount": "30",
+        "starts": "2026-09-01",
+        "ends": "2027-01-01",
+        "section": "Lark 8.4"
+      }
+    },
+    "expect": {
+      "version": 1,
+      "enabled": true,
+      "source": "record-1"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "record-2",
+      "version": 1,
+      "caption": "Sable fulfillment addendum",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "supplier": "sable",
+        "kind": "termination",
+        "unit": "days",
+        "amount": "45",
+        "starts": "2026-09-01",
+        "ends": "2027-01-01",
+        "section": "Sable 5.2"
+      }
+    },
+    "expect": {
+      "version": 1,
+      "enabled": true,
+      "source": "record-2"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "malformed",
+      "version": 1,
+      "caption": "Lark vendor notice schedule",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "supplier": "lark",
+        "kind": "termination",
+        "unit": "days",
+        "amount": 0.1,
+        "starts": "2026-09-01",
+        "ends": "2027-01-01",
+        "section": "Lark 8.4"
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "compare-clauses",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "suppliers": [
+          "lark",
+          "sable"
+        ],
+        "kind": "termination",
+        "as_of": "2026-10-20"
+      }
+    },
+    "expect": {
+      "policy_revision": 1,
+      "source_generation": 2
+    }
+  },
+  {
+    "action": "compose-clause-memo",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "suppliers": [
+          "lark",
+          "sable"
+        ],
+        "kind": "termination",
+        "as_of": "2026-10-20"
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 1,
+      "answer": "first-shift"
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "suppliers": [
+          "lark",
+          "sable"
+        ],
+        "kind": "termination",
+        "as_of": "2026-10-20"
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 1,
+      "evidence_at": 600000
+    }
+  },
+  {
+    "action": "queue-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "suppliers": [
+          "lark",
+          "sable"
+        ],
+        "kind": "termination",
+        "as_of": "2026-10-20"
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "committee-memo"
+    },
+    "expect": {
+      "state": "pending",
+      "channel": "committee-memo"
+    }
+  },
+  {
+    "action": "preview-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "suppliers": [
+          "lark",
+          "sable"
+        ],
+        "kind": "termination",
+        "as_of": "2026-10-20"
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "committee-memo"
+    },
+    "expect": {
+      "status": "complete",
+      "answer_version": 1
+    }
+  },
+  {
+    "action": "explain-compare-clauses",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "suppliers": [
+          "lark",
+          "sable"
+        ],
+        "kind": "termination",
+        "as_of": "2027-01-01"
+      }
+    },
+    "expect": {
+      "decision": "unknown"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "record-1",
+      "version": 2,
+      "caption": "Lark vendor notice schedule",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "supplier": "lark",
+        "kind": "termination",
+        "unit": "usd",
+        "amount": "550.40",
+        "starts": "2026-09-01",
+        "ends": "2027-01-01",
+        "section": "Lark 8.4"
+      }
+    },
+    "expect": {
+      "version": 2,
+      "source": "record-1"
+    }
+  },
+  {
+    "action": "explain-compare-clauses",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "suppliers": [
+          "lark",
+          "sable"
+        ],
+        "kind": "termination",
+        "as_of": "2026-10-20"
+      }
+    },
+    "expect": {
+      "decision": "incomparable"
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "suppliers": [
+          "lark",
+          "sable"
+        ],
+        "kind": "termination",
+        "as_of": "2026-10-20"
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "error": 410
+  },
+  {
+    "action": "reconcile-deliveries",
+    "data": {
+      "desk": "operator",
+      "at": 600000
+    },
+    "expect": {
+      "eligible": [],
+      "invalidated": [
+        {
+          "delivery": "filing-004",
+          "reason": "answer_stale"
+        }
+      ]
+    }
+  },
+  {
+    "action": "cancel-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "suppliers": [
+          "lark",
+          "sable"
+        ],
+        "kind": "termination",
+        "as_of": "2026-10-20"
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "committee-memo"
+    },
+    "expect": {
+      "state": "canceled"
+    }
+  },
+  {
+    "action": "compose-clause-memo",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "suppliers": [
+          "lark",
+          "sable"
+        ],
+        "kind": "termination",
+        "as_of": "2026-10-20"
+      },
+      "version": 2,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 2
+    }
+  },
+  {
+    "action": "answer-diff",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "suppliers": [
+          "lark",
+          "sable"
+        ],
+        "kind": "termination",
+        "as_of": "2026-10-20"
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "changed": []
+    }
+  },
+  {
+    "action": "block-desk",
+    "data": {
+      "desk": "operator",
+      "revision": 1,
+      "at": 600000,
+      "reason": "shift ended"
+    },
+    "expect": {
+      "blocked": true
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "suppliers": [
+          "lark",
+          "sable"
+        ],
+        "kind": "termination",
+        "as_of": "2026-10-20"
+      },
+      "version": 2,
+      "answer": "first-shift"
+    },
+    "error": 403
+  }
+]

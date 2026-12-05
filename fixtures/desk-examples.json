@@ -1,0 +1,103 @@
+{
+  "desk": {
+    "desk": "operator",
+    "revision": 1,
+    "allow": [
+      "field",
+      "commercial"
+    ],
+    "deny": [
+      "commercial"
+    ]
+  },
+  "query": {
+    "suppliers": [
+      "lark",
+      "sable"
+    ],
+    "kind": "termination",
+    "as_of": "2026-10-20"
+  },
+  "source": {
+    "source": "record-1",
+    "version": 1,
+    "caption": "Lark vendor notice schedule",
+    "effective": 0,
+    "expires": 750000,
+    "audience": "field",
+    "details": {
+      "supplier": "lark",
+      "kind": "termination",
+      "unit": "days",
+      "amount": "30",
+      "starts": "2026-09-01",
+      "ends": "2027-01-01",
+      "section": "Lark 8.4"
+    }
+  },
+  "after": {
+    "status": "incomparable",
+    "basis": null,
+    "smallest": []
+  },
+  "result": {
+    "status": "complete",
+    "basis": "days",
+    "smallest": [
+      "lark"
+    ]
+  },
+  "dirty": {
+    "amount": 0.1
+  },
+  "amend": {
+    "unit": "usd",
+    "amount": "550.40"
+  },
+  "sources": [
+    {
+      "source": "record-1",
+      "version": 1,
+      "caption": "Lark vendor notice schedule",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "supplier": "lark",
+        "kind": "termination",
+        "unit": "days",
+        "amount": "30",
+        "starts": "2026-09-01",
+        "ends": "2027-01-01",
+        "section": "Lark 8.4"
+      }
+    },
+    {
+      "source": "record-2",
+      "version": 1,
+      "caption": "Sable fulfillment addendum",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "supplier": "sable",
+        "kind": "termination",
+        "unit": "days",
+        "amount": "45",
+        "starts": "2026-09-01",
+        "ends": "2027-01-01",
+        "section": "Sable 5.2"
+      }
+    }
+  ],
+  "canary_query": {
+    "as_of": "2027-01-01"
+  },
+  "canary_result": {
+    "status": "unknown",
+    "smallest": []
+  },
+  "query_action": "compare-clauses",
+  "answer_action": "compose-clause-memo",
+  "channel": "committee-memo"
+}

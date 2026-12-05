@@ -1,0 +1,24 @@
+@base = http://127.0.0.1:19512
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/grant-desk
+Content-Type: application/json
+
+{
+  "desk": "operator",
+  "revision": 1,
+  "allow": [
+    "field",
+    "commercial"
+  ],
+  "deny": [
+    "commercial"
+  ]
+}
